@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+   
+
+    <!-- Bootstrap CSS -->
+    <link rel="stylesheet" href="https://stackpath.bootstrapcdn.com/bootstrap/4.3.1/css/bootstrap.min.css" integrity="sha384-ggOyR0iXCbMQv3Xipma34MD+dH/1fQ784/j6cY/iJTQUOhcWr7x9JvoRxT2MZw1T" crossorigin="anonymous">
+<link rel="stylesheet" href="https://maxcdn.bootstrapcdn.com/bootstrap/3.4.0/css/bootstrap.min.css">
+  <script src="https://ajax.googleapis.com/ajax/libs/jquery/3.3.1/jquery.min.js"></script>
+  <script src="https://maxcdn.bootstrapcdn.com/bootstrap/3.4.0/js/bootstrap.min.js"></script>
+    <title>QT_Application_Development</title>
+    <title>Document</title>
+</head>
+<body>
+    <div class="container">
+        <div class="row">
+            <div class="col-md-12">
+                <div class="jumbotron">
+                    <h3 class="text-center text-white bg-success">Student Information</h3>
+                    <h2 *ngIf=" show;else showelse" ></h2>
+                    <ng-template #showelse>
+                        <h2>Bye</h2>
+                    </ng-template>
+                    <br>
+                    <br>
+                    <table class=" table table-bordered table-striped table-hover bg-danger">
+                        <tr *ngIf="students.length>0">
+                            
+                            <th>Sid</th>
+                            <th>Sname</th>
+                            <th>Sfee</th>
+                            <th>Status</th>
+                            
+                        </tr>
+                        <tr *ngFor="let s1 of students">
+                            <td>{{s1.sid}}</td>
+                            <td>{{s1.sname|uppercase}}</td>
+                            <td>{{s1.sfee|currency:"INR"}}</td>
+                            <td>
+                                <div [ngSwitch]="s1.sgrade">
+                                     <span *ngSwitchCase="'A'">Excellent</span>
+                                     <span *ngSwitchCase="'B'">Good</span>
+                                     <span *ngSwitchCase="'C'">Avg</span>
+                                </div>
+                            </td>
+
+                        </tr>
+                    </table>
+                </div>
+            </div>
+        </div>
+    </div>
+</body>
+</html>

@@ -1,0 +1,33 @@
+<h1>Two-way data binding</h1>
+<br>
+<table>
+  <tr>
+    <td><input type="text" placeholder="Eid" [(ngModel)]="Eid"></td>
+  </tr>
+  <tr>
+    <td><input type="text" placeholder="Ename" [(ngModel)]="Ename"></td>
+  </tr>
+  <tr>
+    <td><input type="text" placeholder="Esalary" [(ngModel)]="Esal"></td>
+  </tr>
+  <tr>
+    <td><input type="text" placeholder="Ecomp" [(ngModel)]="Ecompany"></td>
+  </tr>
+</table>
+<br>
+<hr>
+<table border="2">
+  <tr>
+    <th>Eid</th>
+     <th>Ename</th>
+      <th>Esalary</th>
+       <th>Ecomp</th>
+  </tr>
+
+  <tr>
+    <td>{{Eid}}</td>
+    <td>{{Ename}}</td>
+    <td>{{Esal}}</td>
+    <td>{{Ecompany}}</td>
+  </tr>
+</table>
